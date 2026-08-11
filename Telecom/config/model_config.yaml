@@ -1,0 +1,32 @@
+# Model Hyperparameters, Weights, & Thresholds
+
+placement:
+  weights:
+    demand_weight: 0.25
+    coverage_weight: 0.20
+    capacity_weight: 0.15
+    land_weight: 0.15
+    technical_weight: 0.10
+    financial_weight: 0.10
+    accessibility_weight: 0.05
+  penalties:
+    regulatory_penalty: 15.0
+    environmental_penalty: 20.0
+    cost_penalty: 10.0
+  dbscan:
+    eps_km: 2.0
+    min_samples: 4
+
+failure_prediction:
+  thresholds:
+    critical_prob: 0.80
+    high_prob: 0.60
+    medium_prob: 0.35
+  anomaly_contamination: 0.05
+
+traffic_forecasting:
+  horizons: [7, 30, 90, 180, 365]
+
+energy:
+  target_solar_pct: 35.0
+  max_dg_hours_per_day: 2.0

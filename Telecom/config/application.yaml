@@ -1,0 +1,26 @@
+# Application Configuration Settings
+
+app:
+  name: "AI-Native Telecom Infrastructure Intelligence & Autonomous Decision Support Platform"
+  version: "4.5.0-ENTERPRISE"
+  environment: "production"
+
+database:
+  db_type: "sqlite" # 'sqlite' or 'postgresql'
+  db_path: "data/processed/telecom_intelligence.db"
+  postgis_enabled: false
+
+data_mode: "REAL" # REAL (grounded in ingested zip data) or DEMO
+
+jwt:
+  secret_key: "telecom-enterprise-secret-key-change-in-prod"
+  algorithm: "HS256"
+  access_token_expire_minutes: 480
+
+rag:
+  knowledge_base_path: "data/telecom_knowledge_base.json"
+  top_k_retrieval: 3
+
+agents:
+  human_in_the_loop_required: true
+  max_execution_steps: 10
