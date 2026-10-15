@@ -1,67 +1,98 @@
 # TowerMind 🗼🧠
 
-**TowerMind** is a production-grade, real-time Agentic AI application designed for telecom tower companies (TowerCos) and mobile network operators in India (such as Indus Towers, Bharti Infratel, American Tower Corporation).
+**TowerMind — Telecom Infrastructure Planning Using Agentic AI**
 
-It addresses key operational and strategic pain points:
-- **₹6,500 Cr/year Diesel Operational Expense**: Optimizes fuel management, battery systems, and 5-10 year renewable transition strategies.
-- **Site Selection & ROI Optimization**: Geospatial clustering (DBSCAN) + XGBoost coverage scoring for data-backed tower placement.
-- **Predictive Maintenance**: RF classification + LSTM RUL (Remaining Useful Life) estimation + Z-score anomaly detection.
-- **Spectrum Management**: Dynamic bandwidth allocation & congestion prediction.
-- **Agentic AI Orchestration**: 9 LangGraph agents with reasoning traces, tool calling, and human-in-the-loop approvals.
-- **DoT & TRAI Regulatory Compliance**: RAG search over ICRA methodology, Master Service Agreements (MSA), and radiation safety norms.
+TowerMind is an AI-powered telecom infrastructure planning platform designed to help telecom tower companies and mobile network operators make data-driven infrastructure decisions.
 
----
+## Key Features
 
-## Workspace Structure
+- **Site Selection and ROI Optimization:** Uses geospatial clustering with DBSCAN and coverage scoring to support tower placement decisions.
+- **Predictive Maintenance:** Applies machine learning and time-series forecasting techniques to identify potential equipment failures and maintenance needs.
+- **Energy Optimization:** Supports analysis of diesel consumption, battery performance, energy usage, and renewable energy transition opportunities.
+- **Spectrum Management:** Designed to support bandwidth allocation and network congestion analysis.
+- **Agentic AI Orchestration:** Uses a multi-agent architecture with LangGraph to coordinate specialized agents, tools, and human approvals.
+- **Regulatory Compliance:** Designed to support document retrieval and analysis of relevant telecom regulations and compliance requirements.
+- **Data Visualization:** Provides a foundation for visualizing infrastructure performance, network hotspots, anomalies, and predictive insights.
 
-```
-TelecomInfra1/
-├── apps/
-│   ├── web/           # Next.js 14 (App Router) + TailwindCSS + Deck.gl + MapLibre + Recharts + Zustand
-│   ├── api/           # NestJS API Gateway + WebSockets + Auth + Async Jobs
-│   ├── ml/            # FastAPI ML engine (XGBoost, DBSCAN, PyTorch LSTM, Prophet, SHAP)
-│   ├── agents/        # LangGraph Agent Engine (9 Specialized Agents + Custom Tools)
-│   └── rag/           # RAG Vector Search & Document Chunking Engine (DoT/TRAI/ICRA)
-├── packages/
-│   ├── ui/            # Shared React / Radix / Tailwind component library
-│   ├── types/         # Shared TypeScript interfaces & schemas
-│   └── config/        # Shared ESLint, Tailwind, TS configs
-├── infra/             # Docker Compose, K8s manifests, Terraform scripts
-└── docs/              # OpenAPI specs & Architecture guides
-```
+## Technology Stack
 
----
+The planned technology stack includes:
 
-## Quick Start
+- **AI/ML:** Python, Scikit-learn, XGBoost, PyTorch
+- **Clustering and Analytics:** DBSCAN, feature engineering, anomaly detection
+- **Forecasting:** LSTM and time-series forecasting techniques
+- **Agentic AI:** LangGraph and tool-based agent orchestration
+- **Backend:** FastAPI and Node.js/NestJS, depending on implementation
+- **Frontend:** React/Next.js, visualization libraries, and interactive maps
+- **Infrastructure:** Docker and cloud deployment technologies
+
+*Note: The technologies listed above describe the intended or potential stack. Actual implementation may vary.*
+
+## Project Structure
+
+The project may contain modules for:
+
+- Data preprocessing and feature engineering
+- Telecom hotspot detection and clustering
+- Predictive maintenance and failure forecasting
+- Agentic AI orchestration
+- Interactive dashboards and map visualization
+- Regulatory document retrieval
+
+Refer to the actual project folders and source files for the current implementation.
+
+## Getting Started
 
 ### Prerequisites
-- Node.js >= 18
-- Python >= 3.10
-- Docker & Docker Compose
 
-### Running locally
-1. Install dependencies:
+Install the tools required by your implementation, such as:
+
+- Python
+- Git
+- Node.js and npm, if the frontend or API uses Node.js
+- Docker, if containerization is configured
+
+### Setup
+
+1. Clone the repository:
+
    ```bash
-   npm install
+   git clone https://github.com/suhanashikalgar/Telecom-Infrastructure.git
    ```
-2. Start Python ML backend:
+
+2. Navigate to the project directory:
+
    ```bash
-   cd apps/ml
-   python main.py
+   cd Telecom-Infrastructure
    ```
-3. Start API gateway:
-   ```bash
-   cd apps/api
-   npm run dev
-   ```
-4. Start Next.js web application:
-   ```bash
-   cd apps/web
-   npm run dev
-   ```
-5. Access the web dashboard at `http://localhost:3000`.
+
+3. Install the dependencies according to the relevant `requirements.txt` or `package.json` files.
+
+4. Configure any required environment variables using a local `.env` file. Never commit API keys, passwords, or other secrets.
+
+5. Follow the instructions for the specific modules available in the repository to run the application.
+
+## Project Objectives
+
+- Improve telecom infrastructure planning through data-driven analysis.
+- Identify high-demand locations and potential network hotspots.
+- Support predictive maintenance and infrastructure reliability.
+- Analyze energy consumption and operational efficiency.
+- Explore coordinated AI-agent workflows for telecom decision support.
+
+## Future Enhancements
+
+- Improved geospatial coverage and ROI analysis
+- Real-time infrastructure monitoring integrations
+- Advanced predictive maintenance models
+- Expanded LangGraph agent workflows
+- Enhanced dashboards and deployment automation
+
+## License
+
+The licensing terms for this project have not yet been specified. Please contact the project owner before redistributing or using the software commercially.
 
 ---
 
-## License
-Enterprise Proprietary - TowerMind Infrastructure AI
+**Developed by:** Suhana Shikalgar  
+**GitHub:** [suhanashikalgar](https://github.com/suhanashikalgar)
