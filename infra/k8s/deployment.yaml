@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: towermind-web
+  namespace: towermind
+  labels:
+    app: towermind-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: towermind-web
+  template:
+    metadata:
+      labels:
+        app: towermind-web
+    spec:
+      containers:
+      - name: web
+        image: towermind/web:v1.0.0
+        ports:
+        - containerPort: 3000
+        resources:
+          limits:
+            cpu: "1"
+            memory: "1Gi"
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: towermind-ml
+  namespace: towermind
+  labels:
+    app: towermind-ml
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: towermind-ml
+  template:
+    metadata:
+      labels:
+        app: towermind-ml
+    spec:
+      containers:
+      - name: ml-service
+        image: towermind/ml:v1.0.0
+        ports:
+        - containerPort: 8000
+        resources:
+          limits:
+            cpu: "2"
+            memory: "4Gi"
+          requests:
+            cpu: "1"
+            memory: "2Gi"

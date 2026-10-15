@@ -1,0 +1,75 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TowerMind Enterprise API",
+    "description": "Production API specification for Tower placement optimization, predictive maintenance telemetry, 5-10Y energy forecasting, spectrum allocation, and RAG compliance.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000",
+      "description": "API Gateway"
+    }
+  ],
+  "paths": {
+    "/api/v1/placement/optimize": {
+      "get": {
+        "summary": "Execute DBSCAN + XGBoost Tower Placement Optimization",
+        "parameters": [
+          { "name": "region", "in": "query", "required": false, "schema": { "type": "string", "default": "Maharashtra" } },
+          { "name": "budget_cr", "in": "query", "required": false, "schema": { "type": "number", "default": 8.0 } },
+          { "name": "top_n", "in": "query", "required": false, "schema": { "type": "integer", "default": 5 } }
+        ],
+        "responses": {
+          "200": { "description": "Ranked tower candidate locations with SHAP factors and ROI payload" }
+        }
+      }
+    },
+    "/api/v1/maintenance/telemetry": {
+      "get": {
+        "summary": "Fetch live telemetry and component failure RUL predictions",
+        "parameters": [
+          { "name": "tower_id", "in": "query", "required": false, "schema": { "type": "string", "default": "TWR-MH-0842" } }
+        ],
+        "responses": {
+          "200": { "description": "Failure probabilities, anomaly Z-scores, and auto work order payloads" }
+        }
+      }
+    },
+    "/api/v1/energy/forecast": {
+      "get": {
+        "summary": "Generate 5-10 year energy load projections and Diesel vs Solar ROI",
+        "parameters": [
+          { "name": "timeframe", "in": "query", "required": false, "schema": { "type": "string", "default": "5y" } },
+          { "name": "tower_count", "in": "query", "required": false, "schema": { "type": "integer", "default": 500 } }
+        ],
+        "responses": {
+          "200": { "description": "Energy demand curves, cost savings percentage, and CO2 metric ton reductions" }
+        }
+      }
+    },
+    "/api/v1/agents/query": {
+      "post": {
+        "summary": "Dispatch natural language query to 9 LangGraph agents",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": { "type": "string" },
+                  "region": { "type": "string" },
+                  "budgetCr": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Multi-agent reasoning trace, tool observations, citations, and recommendations" }
+        }
+      }
+    }
+  }
+}

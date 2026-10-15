@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgis/postgis:15-3.3
+    container_name: towermind-postgis
+    environment:
+      POSTGRES_DB: towermind
+      POSTGRES_USER: towermind_user
+      POSTGRES_PASSWORD: towermind_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U towermind_user -d towermind"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: towermind-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+  ml-service:
+    build:
+      context: ./apps/ml
+      dockerfile: Dockerfile
+    container_name: towermind-ml-service
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - redis
+
+  api-gateway:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: towermind-api-gateway
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - ML_SERVICE_URL=http://ml-service:8000
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+      - ml-service
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: towermind-web
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:4000
+      - NEXT_PUBLIC_ML_URL=http://localhost:8000
+    depends_on:
+      - api-gateway
+
+volumes:
+  pgdata:
+  redisdata:
